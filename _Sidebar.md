@@ -4,4 +4,4 @@
 
 # Getting Started
 
-- Installation
+- [Installation](https://github.com/P0cL4bs/Nanobrok/wiki/Installation)
