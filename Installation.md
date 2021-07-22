@@ -114,6 +114,12 @@ $ flask create-db
 $ flask populate-db
 ```
 
+after that, the only thing you should do is run the service of nanobrok applicaiton, look the param `--host` is used when your is running in localhost:
+
+``` console
+$ flask run --host 0.0.0.0 
+```
+
 
 
 
