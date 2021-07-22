@@ -2,8 +2,9 @@
 
 The python version for install nanobrok-server is high python 3.6 (I recommand this version). If you just want to use the tool, you can install Nanobrok-server in a few different ways according to what you find easiest.
 
-- virtualenv
+- [virtualenv](https://github.com/P0cL4bs/Nanobrok/wiki/Installation#virtualenv)
 - docker
+- [heroku](https://github.com/P0cL4bs/Nanobrok/wiki/Installation#heroku)
 
 ## Virtualenv
 
@@ -121,6 +122,10 @@ $ flask run --host 0.0.0.0 --port 5000
 ```
 
 now, open the browser type `http://localhost:50000` if your running in localhost.
+
+## Heroku
+
+
 
 
 
