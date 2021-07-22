@@ -117,7 +117,7 @@ $ flask populate-db
 after that, the only thing you should do is run the service of nanobrok applicaiton, look the param `--host` is used when your is running in localhost:
 
 ``` console
-$ flask run --host 0.0.0.0 
+$ flask run --host 0.0.0.0 --port 5000
 ```
 
 now, open the browser type `http://localhost:50000` if your running in localhost.
