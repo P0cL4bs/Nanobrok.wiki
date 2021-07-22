@@ -120,7 +120,7 @@ after that, the only thing you should do is run the service of nanobrok applicai
 $ flask run --host 0.0.0.0 
 ```
 
-
+now, open the browser type `http://localhost:50000` if your running in localhost.
 
 
 
