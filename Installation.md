@@ -62,7 +62,7 @@ FLASK_APP=nanobrok.app:create_app()
 ```
 look, the  variable `FLASK_ENV` is a name your section in **settings.toml** if you want to run with localhost settings your should be change this option on file `.env`. after that you can run the command: `flask run` for mount your server or use the makefile `make start`.
 
-### Initial commands 
+### Initial commands about
 
 After create your .env file, now you can to settings,build and populate your database. the nanabrok-server have somes command line, checkout:
 
@@ -90,14 +90,32 @@ flask create-db
 This command bellow is used for populate the default user admin, after run this command it recommanded change the default username and password in file `nanobrok/ext/commands.py`.
 
 ``` console
-flask populate-db
+$ flask populate-db
 ```
 
 This command bellow is used for delete all tables into database.
 
 ``` console
-flask drop-db
+$ flask drop-db
 ```
+
+This command bellow s used for start the webserver (nanobrok-server) with flask application.
+
+``` console
+$ flask run
+```
+
+### How to use flask commands
+
+frist of all, the commands `populate-db` and `create-db` is made for run after on setup your remote server, follow the steps for create the all tables in database and create the frist username and password of nanobrok-server:
+
+``` console
+$ flask create-db
+$ flask populate-db
+```
+
+
+
 
 
 
