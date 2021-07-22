@@ -87,8 +87,16 @@ This command bellow is used for create the tables into database file or manager.
 flask create-db
 ```
 
+This command bellow is used for populate the default user admin, after run this command it recommanded change the default username and password in file `nanobrok/ext/commands.py`.
+
 ``` console
-flask create-db
+flask populate-db
+```
+
+This command bellow is used for delete all tables into database.
+
+``` console
+flask drop-db
 ```
 
 
