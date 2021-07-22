@@ -5,7 +5,7 @@ The python version for install nanobrok-server is high python 3.6 (I recommand t
 - virtualenv
 - docker
 
-# Virtualenv
+## Virtualenv
 
 The nanobrok-server can be to install easily using the virtualenv, you should be install the virtualenv your python version.
 
@@ -14,13 +14,13 @@ The nanobrok-server can be to install easily using the virtualenv, you should be
 Installing a virtualenv is done using pip, Python's package manager. follow a google tutorial how to install pip your Operational system (OS).
 
 ``` console
-pip install virtualenv
+$ pip install virtualenv
 ```
 
 Next step is create your local enverioment with command bellow:
 
 ``` console
-virtualenv -p python3.6 venv
+$ virtualenv -p python3.6 venv
 ```
 
 ### Activating a virtualenv
@@ -35,5 +35,62 @@ After creating a virtualenv, we need to activate it so that we can install the n
 With virtualenv enabled, we can install the necessary packages using the PIP itself:
 
 ``` console
-pip install -r requirements.txt
+$ pip install -r requirements.txt
 ```
+
+## Settings Nanobrok-server
+
+### Database settings
+
+By default nanobrok use the dababase of postgresql to save all data, but you can set your database manager in settings.toml, checkout [how to config connection URI with flask](https://flask-sqlalchemy.palletsprojects.com/en/2.x/config/#connection-uri-format).
+
+### Using sqlite
+
+The sqlite is a great way to use for test nanabrok in your localhost, it more easy to setup:
+
+1 - Open the settings.toml file and find the `SQLALCHEMY_DATABASE_URI` in section [localhost].
+2 - Now, you should be configure or set your .db file like this `'sqlite:///development.db'` the value of `SQLALCHEMY_DATABASE_URI` is a string with path of file sqlite.
+
+### Settings file .env
+
+The evenrioment is a great way to settings your server with more secure, in this file you should be add somes information about your env, and somes flag of flask, you need to create this file on current root folder of the project. see the example:
+
+``` console
+FLASK_ENV=development
+FLASK_DEBUG=1
+FLASK_APP=nanobrok.app:create_app()
+```
+look, the  variable `FLASK_ENV` is a name your section in **settings.toml** if you want to run with localhost settings your should be change this option on file `.env`. after that you can run the command: `flask run` for mount your server or use the makefile `make start`.
+
+### Initial commands 
+
+After create your .env file, now you can to settings,build and populate your database. the nanabrok-server have somes command line, checkout:
+
+``` console
+# type flask in terminal to show this
+  add-user          Adds a new user to the database
+  create-db         Creates database
+  db                Perform database migrations.
+  drop-db           Cleans database
+  populate-db       Populate db with sample data
+  populate-db-dev   Populate db with sample data
+  populate-db-prod  Populate db with data for production
+  routes            Show the routes for the app.
+  run               Run a development server.
+  shell             Runs a shell in the app context.
+```
+
+Commands:
+This command bellow is used for create the tables into database file or manager.
+
+``` console
+flask create-db
+```
+
+``` console
+flask create-db
+```
+
+
+
+
