@@ -5,4 +5,4 @@
 # Getting Started
 
 - [Installation](https://github.com/P0cL4bs/Nanobrok/wiki/Installation)
-- [Sync App](https://github.com/P0cL4bs/Nanobrok/wiki/Sync-Device)
+- [Sync App](https://github.com/P0cL4bs/Nanobrok/wiki/Sync-App)
