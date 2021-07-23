@@ -47,3 +47,7 @@ The packet type has two type:
 
 - SEND_PACKET_CODE - packet sended by webserver (nanobrok-server).
 - RECEIVE_PACKET_CODE - packet sended by android app.
+
+# Preview 
+
+![](https://i.ibb.co/zfv1KtM/events.png)
