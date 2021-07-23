@@ -48,13 +48,21 @@ ERROR: No matching distribution found for psycopg2>=2.8.5
 
 ### Debian/Ubuntu
 
+Install the libpg and python3 dev :
+
+``` console 
+sudo apt install libpq-dev python3-dev
+``` 
+
+You might need to install python3.8-dev or similar for e.g. Python 3.8.
+
 Try this and repeat the command pip above again, try to solve the problem with psycopg2:
 
 ``` console
 sudo apt-get install postgresql
-sudo apt install libpq-dev python3-dev
 pip install psycopg2-binary
 ```
+
 
 ## Settings Nanobrok-server
 
