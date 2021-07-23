@@ -1,6 +1,6 @@
 # Installation
 
-The python version for install nanobrok-server is high python 3.6 (I recommand this version). If you just want to use the tool, you can install Nanobrok-server in a few different ways according to what you find easiest.
+The python version for install nanobrok-server is high python>=3.7 (I recommand this version). If you just want to use the tool, you can install Nanobrok-server in a few different ways according to what you find easiest.
 
 - [virtualenv](https://github.com/P0cL4bs/Nanobrok/wiki/Installation#virtualenv)
 - docker
@@ -21,7 +21,7 @@ $ pip3 install virtualenv
 Next step is create your local enverioment with command bellow:
 
 ``` console
-$ virtualenv -p python3.6 venv
+$ virtualenv -p python3.7 venv
 ```
 
 ### Activating a virtualenv
@@ -48,10 +48,10 @@ ERROR: No matching distribution found for psycopg2>=2.8.5
 
 ### Debian/Ubuntu
 
-Install the libpg and python3 dev :
+Install the libpg and python3.7 dev :
 
 ``` console 
-sudo apt install libpq-dev python3-dev
+sudo apt install libpq-dev python3.7-dev
 ``` 
 
 You might need to install python3.8-dev or similar for e.g. Python 3.8.
