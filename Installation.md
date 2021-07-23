@@ -39,6 +39,23 @@ With virtualenv enabled, we can install the necessary packages using the PIP its
 $ pip install -r requirements.txt
 ```
 
+if you got this message error from psycopg2:
+
+``` console
+ERROR: Could not find a version that satisfies the requirement psycopg2>=2.8.5 (from versions: 2.0.10, 2.0.11, 2.0.12, 2.0.13, 2.0.14, 2.2.0, 2.2.1, 2.2.2, 2.3.0, 2.3.1, 2.3.2, 2.4, 2.4.1, 2.4.2, 2.4.3, 2.4.4, 2.4.5, 2.4.6, 2.5, 2.5.1, 2.5.2, 2.5.3, 2.5.4, 2.5.5, 2.6, 2.6.1, 2.6.2, 2.7, 2.7.1, 2.7.2, 2.7.3, 2.7.3.1, 2.7.3.2, 2.7.4, 2.7.5, 2.7.6, 2.7.6.1, 2.7.7, 2.8, 2.8.1, 2.8.2, 2.8.3, 2.8.4, 2.8.5, 2.8.6, 2.9, 2.9.1)
+ERROR: No matching distribution found for psycopg2>=2.8.5
+```
+
+### Debian/Ubuntu
+
+Try this and repeat the command pip above again, try to solve the problem with psycopg2:
+
+``` console
+sudo apt-get install postgresql
+sudo apt install libpq-dev python3-dev
+pip install psycopg2-binary
+```
+
 ## Settings Nanobrok-server
 
 ### Database settings
