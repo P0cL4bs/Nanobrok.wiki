@@ -15,7 +15,7 @@ The nanobrok-server can be to install easily using the virtualenv, you should be
 Installing a virtualenv is done using pip, Python's package manager. follow a google tutorial how to install pip your Operational system (OS).
 
 ``` console
-$ pip install virtualenv
+$ pip3 install virtualenv
 ```
 
 Next step is create your local enverioment with command bellow:
@@ -36,7 +36,7 @@ After creating a virtualenv, we need to activate it so that we can install the n
 With virtualenv enabled, we can install the necessary packages using the PIP itself:
 
 ``` console
-$ pip install -r requirements.txt
+$ pip3 install -r requirements.txt
 ```
 
 ## Settings Nanobrok-server
