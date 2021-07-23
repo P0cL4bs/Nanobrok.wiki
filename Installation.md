@@ -36,7 +36,7 @@ After creating a virtualenv, we need to activate it so that we can install the n
 With virtualenv enabled, we can install the necessary packages using the PIP itself:
 
 ``` console
-$ pip3 install -r requirements.txt
+$ pip install -r requirements.txt
 ```
 
 ## Settings Nanobrok-server
