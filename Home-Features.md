@@ -14,4 +14,4 @@ OBS: Somes information about hardware can't be finded via code, that way on mobi
 
 ## Preview 
 
-![](https://i.ibb.co/Pw26m3g/home.png)
+![](https://i.ibb.co/vmhzSNz/home2.png)
