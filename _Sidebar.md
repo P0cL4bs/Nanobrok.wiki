@@ -1,6 +1,6 @@
 # Overview
 
-- [Overview](https://github.com/P0cL4bs/Nanobrok/wiki)
+- [Home](https://github.com/P0cL4bs/Nanobrok/wiki)
 
 # Getting Started
 
