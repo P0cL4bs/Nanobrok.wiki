@@ -9,7 +9,7 @@
 
 # Features
 
-- [Home]()
+- [Home](https://github.com/P0cL4bs/Nanobrok/wiki/Home-Features)
 - [Network]()
 - [Events]()
 - [Apps]()
