@@ -151,6 +151,8 @@ now, open the browser type `http://localhost:50000` if your running in localhost
 
 ## Heroku
 
+comming soon.
+
 ## Install on VPS 
 
 if you have a VPS (virtual private server), it great! because you can to install nanobrok-server easily. le't go...
@@ -242,7 +244,7 @@ so, the finish is run the service in background, checkout !
 ``` console 
 sudo systemctl start nanobrok.service
 ```
-
+keep doing, hack the planet!
 
 
 
