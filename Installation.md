@@ -150,6 +150,100 @@ now, open the browser type `http://localhost:50000` if your running in localhost
 
 ## Heroku
 
+## Install on VPS 
+
+if you have a VPS (virtual private server), it great! because you can to install nanobrok-server easily. le't go...
+
+### Ubuntu 18.04 or higher 
+
+The first steps is install somes dependency for build your nanobrok-server. 
+
+``` console
+sudo apt-get install python3.7 python3.7-dev
+sudo apt install gunicorn3
+sudo update-alternatives --install /usr/bin/python3 python3 /usr/bin/python3.7 2
+sudo pip3 install psycopg2-binary
+```
+
+ok, the first command is for python3.7, after that we need to install gunicorn3 for build your server in background process and change the default python for python3.7.
+
+now, we need to clone the nanobrok-server, and install the all depedency of project.
+
+``` console
+git clone https://github.com/P0cL4bs/Nanobrok-server
+cd Nanobrok-server
+python3.7 -m pip install -r requirements.txt
+```
+
+now, we need to create the database and initial settings. for make this, open the file **settings.tmol** go to section development and change this: 
+
+1 - set the `SECRET_KEY` for random string, type this on terminal:
+
+``` console 
+tr -dc A-Za-z0-9 </dev/urandom | head -c 20 ; echo ''
+```
+
+2 - change the `SQLALCHEMY_DATABASE_URI` like this, we should be use the sqlite for build us database, but you can use the postgresql if your want.
+
+``` console
+SQLALCHEMY_DATABASE_URI = 'sqlite:///development.db'
+```
+
+3 - The evenrioment is a great way to settings your server with more secure, in this file you should be add somes information about your env, and somes flags of flask, you need to create this file on current root folder of the project. see the example:
+
+``` console
+FLASK_ENV=development
+FLASK_DEBUG=1
+FLASK_APP=nanobrok.app:create_app()
+```
+
+ok, everything is great with settings.
+
+the last step is create a service from systemctl for better control the server. use the command `nano` to create a file in system service.
+
+``` console
+nano /etc/systemd/system/nanobrok.service
+```
+
+Past the code bellow with your settings folder path in `/root/nanobrok-server` and change the `root` for your username:
+
+``` console
+[Unit]
+Description=Nanobrok service
+After=network.target
+
+[Service]
+User=root
+Group=www-data
+WorkingDirectory=/root/nanobrok-server
+ExecStart=/usr/bin/gunicorn3 -b 0.0.0.0:80 --workers 3 -w 1 --threads 100 -m 007 "nanobrok.app:create_app()" --preload --env FLASK_ENV=development
+```
+
+great, now we should be create the tables and create the default username and password for do login in nanobrok-server, find the file `nanobrok/ext/commands.py` and change the variable bellow.
+
+``` python
+    """Populate db with sample data"""
+    user_data = {
+        "username": "yourusername",
+        "password": "yourpassword",
+    }
+``` 
+
+now, after that, run the command for create the table and populate the default user in system.
+
+``` console
+$ flask create-db
+$ flask populate-db
+```
+
+so, the finish is run the service in background, checkout !
+
+``` console 
+sudo systemctl start nanobrok.service
+```
+
+
+
 
 
 
