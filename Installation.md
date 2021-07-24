@@ -7,6 +7,14 @@ The python version for install nanobrok-server is high python>=3.7 (I recommand 
 - [heroku](https://github.com/P0cL4bs/Nanobrok/wiki/Installation#heroku)
 - [VPS](https://github.com/P0cL4bs/Nanobrok/wiki/Installation#install-on-vps)
 
+## Python
+
+The python version is python3.7 or high.
+
+``` console
+sudo apt-get install python3.7 python3.7-dev
+```
+
 ## Virtualenv
 
 The nanobrok-server can be to install easily using the virtualenv, you should be install the virtualenv your python version.
@@ -222,6 +230,12 @@ WorkingDirectory=/root/nanobrok-server
 ExecStart=/usr/bin/gunicorn3 -b 0.0.0.0:80 --workers 3 -w 1 --threads 100 -m 007 "nanobrok.app:create_app()" --preload --env FLASK_ENV=development
 ```
 
+now,reload the systemctl service
+
+``` console
+systemctl daemon-reload
+```
+
 great, now we should be create the tables and create the default username and password for do login in nanobrok-server, find the file `nanobrok/ext/commands.py` and change the variable bellow.
 
 ``` python
@@ -244,6 +258,8 @@ so, the finish is run the service in background, checkout !
 ``` console 
 sudo systemctl start nanobrok.service
 ```
+
+do not forget to open the port into VPS settings.
 keep doing, hack the planet!
 
 
