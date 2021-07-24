@@ -5,6 +5,7 @@ The python version for install nanobrok-server is high python>=3.7 (I recommand 
 - [virtualenv](https://github.com/P0cL4bs/Nanobrok/wiki/Installation#virtualenv)
 - docker
 - [heroku](https://github.com/P0cL4bs/Nanobrok/wiki/Installation#heroku)
+- [VPS](https://github.com/P0cL4bs/Nanobrok/wiki/Installation#install-on-vps)
 
 ## Virtualenv
 
