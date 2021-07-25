@@ -210,6 +210,92 @@ FLASK_APP=nanobrok.app:create_app()
 
 ok, everything is great with settings.
 
+### How to use self-signed certificates (HTTPS)
+
+This focuses on generating the certificates for improves security with your connection with your device. This settings is great if you not have a domain to create a certificate valid for your domain. let' go...
+
+Install [OpenSSL for ubuntu](https://cloudwafer.com/blog/installing-openssl-on-ubuntu-16-04-18-04/) ( OpenSSL is a Library that’ll help us implement secure websites using SSL and TLS proticols ) and then check if OpenSSL is installed properly, by typing the command below.
+
+``` console 
+$ openssl version
+```
+
+The next step is build a Domain name certificate, create a new file for server configuration, `domains.ext`. Here we can give the available private IPs (both IPv4 and v6) for the server. `192.168.101.150` is your public IP address.
+
+``` console
+domains.ext <---This is file name, not part of the file
+subjectAltName = @alt_names
+extendedKeyUsage = serverAuth
+
+[alt_names]
+IP.1 = 192.168.101.150
+IP.2 = 192.168.100.150
+```
+
+Type the commands below to generate both CA certificates+keys and Server certificates+keys. CA — will be used by the Client’s browser and Server — for server, obviously. In the folder project nanobrok-server have a script called `create-cert-nanobrok.sh`, the argument is domains.ext file that we created above.
+
+``` console
+./create-cert-nanobrok.sh domains.ext 
+```
+
+if if it goes well, your will see this message:
+
+```  
+Info:  The self-signed certificates has been generated successfully.
+```
+
+### How to install a CA
+
+Now, we have  a `NanobrokCA.crt` this file should be used for allow to access your remote server with your browser. At this point, the site would load with a warning about self-signed certificates. In order to get a green lock, your new local CA has to be added to the trusted Root Certificate Authorities.
+
+#### Windows 10: Chrome, IE11 & Edge
+
+Windows 10 recognizes `.crt` files, so you can right-click on `NanobrokCA.crt` > `Install` to open the import dialog.
+
+Make sure to select "Trusted Root Certification Authorities" and confirm.
+
+You should now get a green lock in Chrome, IE11 and Edge.
+
+
+#### Windows 10: Firefox
+
+There are two ways to get the CA trusted in Firefox.
+
+The simplest is to make Firefox use the Windows trusted Root CAs by going to `about:config`,
+and setting `security.enterprise_roots.enabled` to `true`.
+
+The other way is to import the certificate by going
+to `about:preferences#privacy` > `Certificats` > `Import` > `NanobrokCA.pem` > `Confirm for websites`.
+
+
+#### Android
+
+You need to install the `NanobrokCA.crt` into android device phone for everything work fine. follow the steps
+
+Method 1
+
+1- Open your phone's Settings app.
+
+2- Tap Security Advanced. Encryption & credentials.
+
+3- Under "Credential storage," tap Install a certificate. Wi-Fi certificate.
+
+3- In the top left, tap Menu .
+
+4- Under "Open from," tap where you saved the certificate `NanobrokCA.crt`.
+
+5- Tap the file. ...
+
+6- Enter a name for the certificate.
+
+7 - Tap OK.
+
+Method 2
+
+Send the `NanobrokCA.crt` for your android device and click for install.
+
+### Create nanobrok Service
+
 the last step is create a service from systemctl for better control the server. use the command `nano` to create a file in system service.
 
 ``` console
@@ -220,14 +306,14 @@ Past the code bellow with your settings folder path in `/root/nanobrok-server` a
 
 ``` console
 [Unit]
-Description=Nanobrok service
+Description=Gunicorn service
 After=network.target
 
 [Service]
 User=root
 Group=www-data
 WorkingDirectory=/root/nanobrok-server
-ExecStart=/usr/bin/gunicorn3 -b 0.0.0.0:80 --workers 3 -w 1 --threads 100 -m 007 "nanobrok.app:create_app()" --preload --env FLASK_ENV=development
+ExecStart=/usr/bin/gunicorn3 -b 0.0.0.0:443 --certfile /root/nanobrok-server/serverNB.crt --keyfile /root/nanobrok-server/serverNB.key --workers 3 -w 1 --threads 100 -m 007 "nanobrok.app:create_app()" --preload --env FLASK_ENV=development 
 ```
 
 now,reload the systemctl service
