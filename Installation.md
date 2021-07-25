@@ -350,10 +350,14 @@ keep doing, hack the planet!
 
 
 Fonts VPS:
-https://gist.github.com/cecilemuller/9492b848eb8fe46d462abeb26656c4f8
-https://medium.com/@antelle/how-to-generate-a-self-signed-ssl-certificate-for-an-ip-address-f0dd8dddf754
-https://medium.com/junior-dev/how-to-secure-a-private-ip-address-with-https-nginx-ubuntu-ef8374dbfa4e
-https://blog.miguelgrinberg.com/post/running-your-flask-application-over-https
+
+- https://gist.github.com/cecilemuller/9492b848eb8fe46d462abeb26656c4f8
+
+- https://medium.com/@antelle/how-to-generate-a-self-signed-ssl-certificate-for-an-ip-address-f0dd8dddf754
+
+- https://medium.com/junior-dev/how-to-secure-a-private-ip-address-with-https-nginx-ubuntu-ef8374dbfa4e
+
+- https://blog.miguelgrinberg.com/post/running-your-flask-application-over-https
 
 
 
