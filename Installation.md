@@ -238,7 +238,7 @@ Type the commands below to generate both CA certificates+keys and Server certifi
 ./create-cert-nanobrok.sh domains.ext 
 ```
 
-if if it goes well, your will see this message:
+if it goes well, your will see this message:
 
 ```  
 Info:  The self-signed certificates has been generated successfully.
