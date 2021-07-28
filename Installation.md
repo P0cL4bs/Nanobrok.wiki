@@ -12,7 +12,7 @@ The python version for install nanobrok-server is high python>=3.7 (I recommand 
 The python version is python3.7 or high.
 
 ``` console
-sudo apt-get install python3.7 python3.7-dev
+sudo apt-get install python3.7 python3.7-dev, git
 ```
 
 ## Virtualenv
@@ -25,6 +25,14 @@ Installing a virtualenv is done using pip, Python's package manager. follow a go
 
 ``` console
 $ pip3 install virtualenv
+```
+
+### Close the nanobrok-server
+
+now, the first thing to do is clone the project from github repository.
+
+``` console
+git clone https://github.com/P0cL4bs/Nanobrok.git
 ```
 
 Next step is create your local enverioment with command bellow:
