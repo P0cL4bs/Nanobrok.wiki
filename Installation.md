@@ -80,7 +80,6 @@ sudo apt-get install postgresql
 pip install psycopg2-binary
 ```
 
-
 ## Settings Nanobrok-server
 
 ### Database settings
@@ -96,7 +95,7 @@ The sqlite is a great way to use for test nanabrok in your localhost, it more ea
 
 ### Settings file .env
 
-The evenrioment is a great way to settings your server with more secure, in this file you should be add somes information about your env, and somes flag of flask, you need to create this file on current root folder of the project. see the example:
+The evenrioment is a great way to settings your server with more secure, in this file you should be add somes information about your env, and somes flag of flask, you need to create this file on current root folder of the project. see the example my file `.env`:
 
 ``` console
 FLASK_ENV=development
@@ -167,7 +166,189 @@ now, open the browser type `http://localhost:50000` if your running in localhost
 
 ## Heroku
 
-comming soon.
+### Create App Heroku
+
+The [Heroku](https://www.heroku.com/about) is a container-based cloud Platform as a Service (PaaS). Developers use Heroku to deploy, manage, and scale modern apps.
+
+Nanobrok-Server is very simple to deploy on heroku, the first step is create an acount on heroku web service and create your app name. 
+
+![heroku dashboard](https://i.ibb.co/2d4HkN3/Screenshot-20210728-090923.png)
+
+Ater the click on `create new app` you should be see this page:
+
+![create app](https://i.ibb.co/4KdN0Zv/Screenshot-20210728-091131.png)
+
+choise your app name and click on `create app`, now you can see your app dashboard like this:
+
+![heroku app dashboard](https://i.ibb.co/McCzP4m/Screenshot-20210728-091415.png)
+
+Now, on the tab `deploy` you can see the step for clone your project with `git`. open the terminal, install the [heroku cli](https://devcenter.heroku.com/articles/heroku-command-line) and follow this steps, checkout!
+
+![how to clone app](https://i.ibb.co/CJr8xSS/Screenshot-20210728-091814.png)
+
+![my step terminal](https://i.ibb.co/1LQKNVb/Screenshot-20210728-092539.png)
+
+As you can see, the heroku app step has been done for me, now go back the folder `nanobrok-server-demo` and clone the nanobrok-server for your folder.
+
+``` console
+git clone https://github.com/P0cL4bs/Nanobrok.git
+```
+
+checkout my console log:
+
+![nanobrok-clone](https://i.ibb.co/85F73vB/Screenshot-20210728-093318.png)
+
+### Settings Database URI
+
+If you create the database using the `sqlite`, you not will persist data after doze machine on heroku. for solve this, we need to use the `postgres database`, this is a plugin (add-ons) of heroku app. Go back the browser and open your dashboard app, the next step is click on `Resources` tab and click on button `Find more add-ons` as you can see bellow.
+
+![](https://i.ibb.co/CMjCnhL/Screenshot-20210728-094222.png) 
+
+Install the [postgresql](https://elements.heroku.com/addons/heroku-postgresql) database into app. After click on button `Install Heroku Postgres` the next step is apply the postgres on your app, for make this put the name of app and on `Add-on plan` choise the free version.
+
+![](https://i.ibb.co/hRHrKnL/Screenshot-20210728-094625.png)
+
+after that, click on button `Submit Order Form`. now, you `postgres` database is done for and you will see this page bellow:
+
+![](https://i.ibb.co/PTzbS6b/Screenshot-20210728-094959.png)
+
+click on `Heroku posgres` action bellow and will redirect you for database postgres settings. checkout 
+
+![](https://i.ibb.co/4tQ06QW/Screenshot-20210728-095247.png)
+
+The last step on heroku is open the `Settings` tab and click on `view credentials`. The information most important is `URI` that we need to insert on settings.toml file on nanobrok-server project.
+
+![](https://i.ibb.co/yNYdPFn/Screenshot-20210728-095508.png)
+
+### Settings Nanobrok-server on Heroku
+
+The most important here is configure the `settings.toml` for better security, the variable that we need to change is `SQLALCHEMY_DATABASE_URI` and `SECRET_KEY`. so, go check the `nanobrok` clone folder and open the `settings.toml` into some text editor on section `heroku`.
+
+1 - set the SECRET_KEY for random string, type this on terminal:
+
+```console 
+tr -dc A-Za-z0-9 </dev/urandom | head -c 20 ; echo ''
+```
+
+2 - change the `SQLALCHEMY_DATABASE_URI` value to `URI` that I finded on heroku postgres on browser example. look, copy only the URI credentials format:
+
+```
+SQLALCHEMY_DATABASE_URI = 'postgresql://ytczhhugwlmmhe:71975bc3d14c771d2249069869eabcddcaa878ea8a97b007e55107c48f63c7a3@ec2-34-233-114-40.compute-1.amazonaws.com:5432/damgr97gmbva7d'
+```
+
+now, save the `settings.toml`. great, now we need to copy all file in `nanobrok` folder to `nanobrok-server-demo`, you can do this on terminal if you have same configuration folder tree. checkout !
+
+``` 
+λ mh4x0f [~/Projects/nanobrok-heroku] → ls   
+ Nanobrok  nanobrok-server-demo
+```
+
+``` console 
+cp -avr Nanobrok/* nanobrok-server-demo
+```
+
+okay, now we need to create the `.env` file in folder `nanobrok-server-demo`.
+
+``` console
+FLASK_ENV=heroku
+FLASK_DEBUG=1
+FLASK_APP=nanobrok.app:create_app()
+```
+
+### Settings Credentials of Nanobrok-Server
+
+great, now need should be configure the default username and password, change the default username and password in file `nanobrok/ext/commands.py`. I will change this with command `nano` but you can use aonther text editor.
+
+![](https://i.ibb.co/vq63b3n/Screenshot-20210728-104150.png)
+
+
+after that, we need to create the most important file for `heroku` application is the `Procfile` , the content this file is:
+
+```
+web flask create-db; flask populate-db; gunicorn "nanobrok.app:create_app()" -w 1 --threads 100 --preload
+worker flask create-db; flask populate-db;
+```
+
+look, the folder files:
+
+```
+λ mh4x0f [Projects/nanobrok-heroku/nanobrok-server-demo] at  master ?
+→ ls -lha    
+total 96K
+drwxrwxr-x 8 mh4x0f mh4x0f 4,0K jul 28 10:29 .
+drwxrwxr-x 4 mh4x0f mh4x0f 4,0K jul 28 09:28 ..
+drwxrwxr-x 3 mh4x0f mh4x0f 4,0K mar  8 21:28 backup
+-rw-rw-r-- 1 mh4x0f mh4x0f  268 jun  6 22:20 CHANGELOG.md
+-rwxrwxr-x 1 mh4x0f mh4x0f 1,8K jul 25 19:38 create-cert-nanobrok.sh
+drwxrwxr-x 2 mh4x0f mh4x0f 4,0K jul 27 17:35 docs
+-rw-rw-r-- 1 mh4x0f mh4x0f   67 jul 28 10:25 .env
+drwxrwxr-x 7 mh4x0f mh4x0f 4,0K jul 28 10:29 .git
+-rw-rw-r-- 1 mh4x0f mh4x0f  12K jul 28 09:28 LICENSE
+-rw-rw-r-- 1 mh4x0f mh4x0f  910 jun 13 09:32 Makefile
+drwxrwxr-x 4 mh4x0f mh4x0f 4,0K abr  3 20:39 migrations
+drwxrwxr-x 8 mh4x0f mh4x0f 4,0K abr  3 20:19 nanobrok
+-rw-rw-r-- 1 mh4x0f mh4x0f 5,5K jul 28 09:28 privacy_policy.md
+-rw-rw-r-- 1 mh4x0f mh4x0f  149 jul 28 10:29 Procfile
+-rw-rw-r-- 1 mh4x0f mh4x0f   26 jul 28 09:28 README.md
+-rw-rw-r-- 1 mh4x0f mh4x0f   24 jun 14  2020 requirements_dev.txt
+-rw-rw-r-- 1 mh4x0f mh4x0f   13 jun  9  2020 requirements_test.txt
+-rw-rw-r-- 1 mh4x0f mh4x0f  427 jul 11 21:54 requirements.txt
+-rw-rw-r-- 1 mh4x0f mh4x0f 6,5K jul 28 10:18 settings.toml
+```
+
+great, if you have this files on your folder project, now will follow the last step for deploy the applicaiton on heroku.
+
+Deploy your application
+Commit your code to the repository and deploy it to Heroku using Git.
+
+```
+$ git add .
+$ git commit -am "make it nanobrok-server"
+$ git push heroku master
+```
+
+on my case i will run `sudo git push heroku master` because i install with root. and BoOM now wait the heroku deploy your app on server.
+
+```
+code-6.1 six-1.16.0 toml-0.10.2
+remote: -----> Discovering process types
+remote:        Procfile declares types -> web, worker
+remote: 
+remote: -----> Compressing...
+remote:        Done: 65.7M
+remote: -----> Launching...
+remote:        Released v5
+remote:        https://nanobrok-server-demo.herokuapp.com/ deployed to Heroku
+remote: 
+remote: Verifying deploy... done.
+To https://git.heroku.com/nanobrok-server-demo.git
+ * [new branch]      master -> master
+```
+
+deployed to Heroku, open the link `https://nanobrok-server-demo.herokuapp.com` you see the beatiful and awesome **Nanobrok-Server **.
+
+![](https://i.ibb.co/QkCPDj6/Screenshot-20210728-103829.png)
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 ## Install on VPS 
 
