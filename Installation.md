@@ -12,7 +12,7 @@ The python version for install nanobrok-server is high python>=3.7 (I recommand 
 The python version is python3.7 or high.
 
 ``` console
-sudo apt-get install python3.7 python3.7-dev, git
+sudo apt-get install python3.7 python3.7-dev git
 ```
 
 ## Virtualenv
