@@ -103,34 +103,22 @@ FLASK_ENV=development
 FLASK_DEBUG=1
 FLASK_APP=nanobrok.app:create_app()
 ```
-look, the  variable `FLASK_ENV` is a name your section in **settings.toml** if you want to run with localhost settings your should be change this option on file `.env`. after that you can run the command: `flask run` for mount your server or use the makefile `make start`.
+look, the  variable `FLASK_ENV` is a name your section in **settings.toml** if you want to run with localhost settings your should be change this option on file `.env`.
 
-### Initial commands about
+### Create Database and populate user
 
-After create your .env file, now you can to settings,build and populate your database. the nanabrok-server have somes command line, checkout:
+After create your .env file, now you can to settings,build and populate your database. 
 
-``` console
-# type flask in terminal to show this
-  add-user          Adds a new user to the database
-  create-db         Creates database
-  db                Perform database migrations.
-  drop-db           Cleans database
-  populate-db       Populate db with sample data
-  populate-db-dev   Populate db with sample data
-  populate-db-prod  Populate db with data for production
-  routes            Show the routes for the app.
-  run               Run a development server.
-  shell             Runs a shell in the app context.
-```
-
-Commands:
 This command bellow is used for create the tables into database file or manager.
 
 ``` console
 flask create-db
 ```
 
-This command bellow is used for populate the default user admin, after run this command it recommanded change the default username and password in file `nanobrok/ext/commands.py`.
+great, now need should be configure the default username and password, change the default username and password in file `nanobrok/ext/commands.py`. I will change this with command `nano` but you can use another text editor.
+
+![](https://i.ibb.co/vq63b3n/Screenshot-20210728-104150.png)
+
 
 ``` console
 $ flask populate-db
