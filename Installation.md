@@ -91,6 +91,7 @@ By default nanobrok use the dababase of postgresql to save all data, but you can
 The sqlite is a great way to use for test nanabrok in your localhost, it more easy to setup:
 
 1 - Open the settings.toml file and find the `SQLALCHEMY_DATABASE_URI` in section [localhost].
+
 2 - Now, you should be configure or set your .db file like this `'sqlite:///development.db'` the value of `SQLALCHEMY_DATABASE_URI` is a string with path of file sqlite.
 
 ### Settings file .env
