@@ -119,6 +119,7 @@ great, now need should be configure the default username and password, change th
 
 ![](https://i.ibb.co/vq63b3n/Screenshot-20210728-104150.png)
 
+ The commands `populate-db` and `create-db` is made for run after on setup your remote server, follow the steps for create the all tables in database and create the frist username and password of nanobrok-server:
 
 ``` console
 $ flask populate-db
@@ -128,21 +129,6 @@ This command bellow is used for delete all tables into database.
 
 ``` console
 $ flask drop-db
-```
-
-This command bellow s used for start the webserver (nanobrok-server) with flask application.
-
-``` console
-$ flask run
-```
-
-### How to use flask commands
-
-frist of all, the commands `populate-db` and `create-db` is made for run after on setup your remote server, follow the steps for create the all tables in database and create the frist username and password of nanobrok-server:
-
-``` console
-$ flask create-db
-$ flask populate-db
 ```
 
 after that, the only thing you should do is run the service of nanobrok applicaiton, look the param `--host` is used when your is running in localhost:
