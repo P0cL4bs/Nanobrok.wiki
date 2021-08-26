@@ -3,7 +3,7 @@
 The python version for install nanobrok-server is high python>=3.7 (I recommand this version). If you just want to use the tool, you can install Nanobrok-server in a few different ways according to what you find easiest.
 
 - [virtualenv](https://github.com/P0cL4bs/Nanobrok/wiki/Installation#virtualenv)
-- docker
+- [docker](https://github.com/P0cL4bs/Nanobrok/wiki/Installation#docjer)
 - [heroku](https://github.com/P0cL4bs/Nanobrok/wiki/Installation#heroku)
 - [VPS](https://github.com/P0cL4bs/Nanobrok/wiki/Installation#install-on-vps)
 
@@ -132,6 +132,62 @@ $ flask run --host 0.0.0.0 --port 5000
 ```
 
 now, open the browser type `http://localhost:50000` if your running in localhost.
+
+
+## Docker
+
+Docker is an open platform for developing, shipping, and running applications. Docker enables you to separate your applications from your infrastructure so you can deliver software quickly. the `Nanobrok` is full compatible to run on docker container. let’s go:
+
+- [get docker](https://docs.docker.com/get-docker/)
+
+on Ubuntu, type this commmand above.
+
+``` console
+sudo apt-get install docker-compose docker.io docker containerd runc
+```
+
+With docker installed on your SO, next step is settings docker files. On file `docker-compose` change the variable to your config.
+
+```
+    environment:
+      - POSTGRES_USER=postgres_user
+      - POSTGRES_PASSWORD=postgres_password
+      - POSTGRES_DB=postgres_db
+```
+
+Open the file **settings.toml** go to section `docker` and change this line above with your settings environment. after that, close and save the file.
+
+``` console 
+SQLALCHEMY_DATABASE_URI = 'postgresql://postgres_user:postgres_password@db/postgres_db'
+```
+The evenrioment is a great way to settings your server with more secure, in this file you should be add somes information about your env, and some flag of flask, you need to create this file on current root folder of the project. see the example my file `.env`:
+
+``` console
+FLASK_ENV=docker
+FLASK_DEBUG=1
+FLASK_APP=nanobrok.app:create_app()
+```
+Look, the  variable `FLASK_ENV` is a name your section in **settings.toml** if you want to run with localhost settings your should be change this option on file `.env`.
+
+Now need should be configure the default username and password, change the default username and password in file `nanobrok/ext/commands.py`. I will change this with command `nano` but you can use another text editor.
+
+![](https://i.ibb.co/vq63b3n/Screenshot-20210728-104150.png)
+
+Build the image:
+
+``` console
+docker-compose build
+```
+
+Once the image is built, run the container:
+
+``` console
+docker-compose up -d
+```
+
+Navigate to http://localhost:5000/ to again view the hello world sanity check. Check for errors in the logs if this doesn't work via `docker-compose logs -f`
+
+# font: https://testdriven.io/blog/dockerizing-flask-with-postgres-gunicorn-and-nginx/
 
 ## Heroku
 
