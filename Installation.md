@@ -187,6 +187,12 @@ docker-compose up -d
 
 Navigate to http://localhost:5000/ to again view the hello world sanity check. Check for errors in the logs if this doesn't work via `docker-compose logs -f`
 
+how to stop the docker container 
+
+```
+sudo docker-compose down -v 
+```
+
 - font: https://testdriven.io/blog/dockerizing-flask-with-postgres-gunicorn-and-nginx/
 
 ## Heroku
