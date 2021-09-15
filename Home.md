@@ -15,6 +15,10 @@ on Google play:
 
 The tool was conceived in the basement of the **p0cl4bs Team** and is focused on making your **device safer**. We hope to receive feedback to further improve the security of the web application, which already follows some standards to mitigate some known vulnerabilities.
 
+Ideia
+
+The ideia come from app like **ceberus app**, **spyzie app**  and others  security mobile app anti-virus that have somes features but you have to trust these companies to keep your data. With Nanobrook is different because your web server is build on your cloud service with somes security features.
+
 ### Why not full open source ?
 
 There are some problems with opening the mobile code, one of them, and perhaps the biggest one, is to avoid malicious variants with the code base, but you can look at the source code using an APK decompiler as the code has not been obfuscated.
