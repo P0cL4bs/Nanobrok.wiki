@@ -70,6 +70,38 @@ Install the libpg and python3.7 dev :
 ``` console 
 sudo apt install libpq-dev python3.7-dev
 ``` 
+The dependency _libpq-dev_ on **Ubuntu 20.04.3 LTS** require another package, you will see a log like this:
+
+```
+mh4x0f@:~$ sudo apt-get install libpq-dev
+Reading package lists... Done
+Building dependency tree       
+Reading state information... Done
+Some packages could not be installed. This may mean that you have
+requested an impossible situation or if you are using the unstable
+distribution that some required packages have not yet been created
+or been moved out of Incoming.
+The following information may help to resolve the situation:
+
+The following packages have unmet dependencies:
+ libpq-dev : Depends: libpq5 (= 12.4-0ubuntu0.20.04.1) but 12.4-1.pgdg20.04+1 is to be installed
+E: Unable to correct problems, you have held broken packages.
+lhmendes@lhmendes-GA-78LMT-S2P:~$ sudo apt-get install libpq5
+Reading package lists... Done
+Building dependency tree       
+Reading state information... Done
+libpq5 is already the newest version (12.4-1.pgdg20.04+1).
+0 upgraded, 0 newly installed, 0 to remove and 4 not upgraded.
+```
+
+for resolve this problem you need to download the version `libpq-dev` with support the package name _12.4-1.pgdg20.04+1_, for make this download the package from [UbuntuUpdates libpq-dev](https://www.ubuntuupdates.org/package/postgresql/focal-pgdg/main/base/libpq-dev) and follow the command bellow.
+
+```
+sudo dpkg -i libpq-dev_14.1-2.pgdg20.04+1_amd64.deb
+```
+
+After that you can follow the tutorial again.
+
 
 You might need to install python3.8-dev or similar for e.g. Python 3.8.
 
@@ -79,6 +111,7 @@ Try this and repeat the command pip above again, try to solve the problem with p
 sudo apt-get install postgresql
 pip install psycopg2-binary
 ```
+
 
 ## Settings Nanobrok-server
 
